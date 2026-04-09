@@ -26,3 +26,6 @@ sns.countplot(data=df, x='2urvived', hue='Sex')
 plt.title('Survival Count by Sex')
 plt.savefig('eda_survival_sex.png')
 plt.close()
+
+print("--- Feature Engineering ---")
+df['FamilySize'] = df['sibsp'] + df['Parch'] + 1
