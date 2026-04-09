@@ -9,3 +9,12 @@ print("--- Data Gathering ---")
 df = pd.read_csv('train_and_test2.csv')
 print(df.head())
 print(df.info())
+
+
+print("--- Data Preprocessing ---")
+cols_to_drop = [col for col in df.columns if 'zero' in col.lower() or col == 'Passengerid']
+df = df.drop(columns=cols_to_drop)
+
+df['Age'] = df['Age'].fillna(df['Age'].median())
+df['Fare'] = df['Fare'].fillna(df['Fare'].median())
+df['Embarked'] = df['Embarked'].fillna(df['Embarked'].mode()[0])
