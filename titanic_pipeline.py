@@ -18,3 +18,11 @@ df = df.drop(columns=cols_to_drop)
 df['Age'] = df['Age'].fillna(df['Age'].median())
 df['Fare'] = df['Fare'].fillna(df['Fare'].median())
 df['Embarked'] = df['Embarked'].fillna(df['Embarked'].mode()[0])
+
+
+print("--- Exploratory Data Analysis ---")
+plt.figure(figsize=(8, 5))
+sns.countplot(data=df, x='2urvived', hue='Sex')
+plt.title('Survival Count by Sex')
+plt.savefig('eda_survival_sex.png')
+plt.close()
