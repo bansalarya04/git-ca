@@ -13,3 +13,16 @@ df = pd.get_dummies(df, columns=['Embarked'], drop_first=True)
 
 df.to_csv('processed.csv', index=False)
 
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('processed.csv')
+
+sns.countplot(data=df, x='2urvived')
+plt.savefig('eda1.png')
+plt.close()
+
+sns.histplot(df['Age'], kde=True)
+plt.savefig('eda2.png')
+plt.close()
