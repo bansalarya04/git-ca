@@ -29,3 +29,13 @@ plt.close()
 
 print("--- Feature Engineering ---")
 df['FamilySize'] = df['sibsp'] + df['Parch'] + 1
+
+
+print("--- Model Training ---")
+X = df.drop(columns=['2urvived'])
+y = df['2urvived']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = RandomForestClassifier(random_state=42)
+model.fit(X_train, y_train)
