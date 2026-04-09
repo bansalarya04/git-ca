@@ -26,3 +26,13 @@ plt.close()
 sns.histplot(df['Age'], kde=True)
 plt.savefig('eda2.png')
 plt.close()
+
+
+import pandas as pd
+
+df = pd.read_csv('processed.csv')
+
+df['FamilySize'] = df['sibsp'] + df['Parch'] + 1
+df['IsAlone'] = (df['FamilySize'] == 1).astype(int)
+
+df.to_csv('features.csv', index=False)
